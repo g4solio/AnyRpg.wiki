@@ -57,10 +57,10 @@ foreach (var choice in monk.OpenChoices)
 <!-- printed by: dotnet run, in MySheet, with the Program.cs above -->
 ```
 AC 15
-  Base: Add 15, reads ArmorBase
+  Base: Creature: Add 15, reads ArmorBase
 ArmorBase 15
-  Base: AtLeast 13, reads WearingArmor, DexterityMod
-  Monk 1: AtLeast 15, reads WearingArmor, WieldingShield, DexterityMod, WisdomMod
+  Base: Creature: AtLeast 13, reads WearingArmor, DexterityMod
+  Monk 1: AtLeast 15, reads WearingArmor, WieldingShield, BarbarianUnarmoredDefenseFirst, DexterityMod, WisdomMod
 Still to choose: Skills, for Monk as first class
 Still to choose: Tool or Instrument, for Monk as first class
 ```
@@ -76,7 +76,8 @@ there, give the full path of `rules/dnd5e` as the first argument of the program.
 - `Base` asks which class the character starts with. `OpenChoices` holds that question, and `Choose` answers it.
 - `Add` gives the character `Monk 1`, the first level of the Monk.
 - Reading `Sheet` works the sheet out, and `Explain` gives the steps of a value.
-  `Base` adds ArmorBase to AC, and raises ArmorBase to at least 13. `Monk 1` raises it to at least 15, reading `WisdomMod` too.
+  `Creature`, which `Base` brings, adds ArmorBase to AC, and raises ArmorBase to at least 13. `Monk 1` raises it to at least 15, reading `WisdomMod` too,
+  and `BarbarianUnarmoredDefenseFirst`, 1 only when a character who is a barbarian and a monk says the Barbarian's Unarmored Defense came first.
   The higher counts: AC is 15.
 - `Monk as first class` asks for two skills and a tool or instrument, so two choices are still open. The sheet is worked out all the same.
 
@@ -140,7 +141,7 @@ monk.Remove(rules.Layer("Leather Armor"));
 
 `Set`:
 
-- The number adds to where the base layer starts the value. `Base` starts `Dexterity` at 0, so the sheet has 16.
+- The number adds to where the base layer starts the value. `Creature`, which `Base` brings, starts `Dexterity` at 0, so the sheet has 16.
 - Setting the value again replaces the number.
 - A name that is empty or only spaces is refused with an `ArgumentException`. So are infinity and not-a-number.
 - Any other name is taken. But a character file refuses a value no layer of the rule files gives, as most likely a typo:
@@ -174,7 +175,7 @@ rules.Options(fromLayer).Count();      // 0
 
 | Member | What it does |
 |---|---|
-| `Choices` | Every choice the layers of the character ask, answered or not. |
+| `Choices` | Every choice the layers of the character ask, answered or not, as a list made when it is read. |
 | `OpenChoices` | The choices to answer: those not answered yet, and those whose answer no longer fits. |
 | `PicksAsked(choice, way)` | How many layers a way asks for now. It can follow the sheet, like one more for each level. |
 | `Choose(choice, picks)` | Answers the choice with the layers picked. Choosing again replaces the answer. |
@@ -228,7 +229,7 @@ var properties = sheet.About["Longsword"]["Properties"];  // Versatile (1d10)
 
 <!-- printed by: the code above, run from the MyRpg folder -->
 ```
-Base: Add 16
+Base: Creature: Add 16
 Fighter 1: Defense Fighting Style: Add 1
 ```
 
@@ -291,8 +292,9 @@ picks:
 | `CharacterFile.Read(yaml, rules)` | The same, from a string. |
 | `character.Restore(choice, picks)` | Puts back a saved answer. Unlike `Choose`, it takes one that no longer fits: `OpenChoices` then lists its choice. |
 
-- Reading the file works the sheet out again, with the rules as they are then:
-  change a rule, and every saved character follows. An answer kept for a layer that was taken off is not written.
+- The file keeps no sheet. A character read from it has the layers of the rulebook given to `Load` or `Read`,
+  and works its sheet out from them when the sheet is first read: change a rule, load the rules and the file again,
+  and every saved character follows. An answer kept for a layer that was taken off is not written.
 - Keep the file out of the rulebook folder: `Rulebook.Load` reads every `.yml` and `.yaml` file there as rules.
 - [Character files](https://github.com/g4solio/MyRpg/blob/main/docs/rule-files.md#character-files) describes the file.
 

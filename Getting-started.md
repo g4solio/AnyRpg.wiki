@@ -38,9 +38,9 @@ About
 
 Values
   ...
-  WearingArmor                 1
+  WearingArmor                       1
   ...
-  AC                           17
+  AC                                 17
   ...
 
 Features
@@ -82,7 +82,7 @@ dotnet run --project src/MyRpg.Cli -- rules/dnd5e characters/dnd5e/fighter.yml A
 <!-- printed by: myrpg rules/dnd5e characters/dnd5e/fighter.yml AC ArmorBase -->
 ```
 AC 17
-  Base                               add 16  reads ArmorBase
+  Base: Creature                     add 16  reads ArmorBase
   Fighter 1: Defense Fighting Style  add 1   reads WearingArmor
 
 ArmorBase 16
@@ -90,7 +90,8 @@ ArmorBase 16
 ```
 
 Each line under a value is a step: the layer, the operation, the amount, and the values its rule reads.
-`Base` adds `ArmorBase`, which `Chain Mail` raises to at least 16.
+`Base: Creature` is the layer `Creature`, which `Base` brings: what a character and a monster both have.
+It adds `ArmorBase`, which `Chain Mail` raises to at least 16.
 `Fighter 1: Defense Fighting Style` is the layer `Defense Fighting Style`, picked for a choice of `Fighter 1`: it adds 1 while `WearingArmor` is 1.
 Write a name as `Values` prints it: `ac` gets `The sheet has no value named 'ac'.`
 
@@ -165,7 +166,7 @@ fighter.yml, line 26: unknown key 'Fighter as first class'; expected one of: bas
 
 Most other wrong indents get a message from the YAML reader, like `While parsing a block mapping, did not find expected key.`
 The line it names can be the one after the mistake.
-A tab gets `While scanning a mapping, found invalid tab as indentation.`, often with line 1: look for the tab yourself.
+A tab gets `While scanning a mapping, found invalid tab as indentation.`, at the line of the tab.
 [[The YAML you need|The-YAML-you-need]] says more about the spaces.
 
 Move the four lines back, and `Still to choose` is gone, and `Athletics` goes from 4 to 6:
@@ -187,7 +188,7 @@ The sheet shows the attack, and the AC goes from 17 to 19:
 ```
 Values
   ...
-  AC                           19
+  AC                                 19
   ...
 
 Features
@@ -236,7 +237,7 @@ Put a character file in `rules/dnd5e`, and it is read as a rule file: no sheet i
 
 <!-- printed by: myrpg rules/dnd5e characters/dnd5e/fighter.yml, after a copy of fighter.yml was put in rules/dnd5e -->
 ```
-fighter.yml, line 6: unknown key 'base'; expected one of: name, groups, adds_to, stacks, requires, brings, about, sheet, features, checks, choose, with, levels, counts, follows.
+fighter.yml, line 6: this is a character file, not a rule file: keep it out of the rulebook folder.
 ```
 
 Keep characters out of the rulebook folder, like the sample in `characters/dnd5e`.

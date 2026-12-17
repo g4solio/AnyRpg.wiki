@@ -35,11 +35,11 @@ Add `Initiative` at the end of the command to see where the 2 comes from:
 <!-- printed by: myrpg rules/dnd5e characters/dnd5e/fighter.yml Initiative, with Initiative and Stout Heart added to races/dwarf.yml -->
 ```
 Initiative 2
-  Base   add 1  reads DexterityMod
-  Dwarf  add 1
+  Base: Creature  add 1  reads DexterityMod
+  Dwarf           add 1
 ```
 
-The base rules give the Dexterity modifier, 1, and the dwarf adds 1.
+`Creature`, which the base layer brings, gives the Dexterity modifier, 1, and the dwarf adds 1.
 A line of `sheet` must use the name the rules use: `Initiative`, not `Init`. `Values` holds every name, and
 [How the values are named](https://github.com/g4solio/MyRpg/blob/main/rules/dnd5e/README.md#how-the-values-are-named)
 in the D&D README says what each one is.
@@ -76,7 +76,7 @@ Add `Strength` at the end of the command: its last step is the subrace, named wi
 <!-- printed by: myrpg rules/dnd5e characters/dnd5e/fighter.yml Strength, with homebrew/forge-dwarf.yml and the Forge Dwarf picked -->
 ```
 Strength 19
-  Base                    add 0
+  Base: Creature          add 0
   Player                  add 16
   Fighter 4: Strength +1  add 1
   Fighter 4: Strength +1  add 1
@@ -202,7 +202,7 @@ Ask for `Initiative` again: the trait is back, now from the part:
 <!-- printed by: myrpg rules/dnd5e characters/dnd5e/fighter.yml Initiative, with races/dwarf.yml as it ships, the Forge Dwarf, the cloak, and homebrew/our-table.yml under layers -->
 ```
 Initiative 2
-  Base                  add 1  reads DexterityMod
+  Base: Creature        add 1  reads DexterityMod
   Our Table with Dwarf  add 1
 ```
 
@@ -216,9 +216,9 @@ A layer may start a value of its own, so `Initative: { add: 1 }` is no mistake t
 ```
 Values
   ...
-  Initiative                   1
+  Initiative                         1
   ...
-  Initative                    1
+  Initative                          1
   ...
 ```
 
@@ -227,13 +227,12 @@ A typo in a formula, on the right, is caught when the rules are read.
 
 **Put a text in quotes when it holds `: `.** Write the text of Stout Heart as `Initiative: +1 for every dwarf.`, and `myrpg` prints only this:
 
-<!-- printed by: myrpg rules/dnd5e characters/dnd5e/fighter.yml, on Windows, with Our Table, its Stout Heart text changed to Initiative: +1 for every dwarf. -->
+<!-- printed by: myrpg rules/dnd5e characters/dnd5e/fighter.yml, with Our Table, its Stout Heart text changed to Initiative: +1 for every dwarf. -->
 ```
-homebrew\our-table.yml, line 10: While scanning a plain scalar value, found invalid mapping.
+homebrew/our-table.yml, line 10: While scanning a plain scalar value, found invalid mapping.
 ```
 
-`Stout Heart: "Initiative: +1 for every dwarf."` is fine. The message names the file with the separator of your machine:
-`homebrew\our-table.yml` on Windows, `homebrew/our-table.yml` on macOS and Linux.
+`Stout Heart: "Initiative: +1 for every dwarf."` is fine.
 
 **Never end a file with `---`**: [[The YAML you need|The-YAML-you-need]] shows what goes wrong, and the rest of the YAML these files use.
 **Keep character files out of `rules/dnd5e`**, where every `.yml` file is read as rules:
