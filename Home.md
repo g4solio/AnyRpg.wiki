@@ -11,8 +11,9 @@ It began as a fork of [MyDnD](https://github.com/enrico9034/MyDnD), and it is no
   change a rule, and every saved character follows.
 - Every number tells where it comes from. An armor class of 17 is 16 from chain mail and 1 from the Defense fighting style.
 - What the character can do is listed in words, each with the layer that gives it: Second Wind, from Fighter 1.
-- A **check** says what the rules ask, like "Strength is at most 20". A check stops nothing: a fighter with Strength 21
-  still gets the whole sheet, and the check is listed under `Checks that fail`. The player and the table decide.
+- A **check** says what the rules ask, like "Strength is at most its maximum", which is 20 until something raises it.
+  A check stops nothing: a fighter with Strength 21 still gets the whole sheet, and the check is listed under `Checks that fail`.
+  The player and the table decide.
 
 [[How a sheet is worked out|How-a-sheet-is-worked-out]] follows one sheet from its layers to its numbers.
 
@@ -40,3 +41,4 @@ A rulebook is a folder of rule files: the rules of one game. Two come with MyRpg
 - **You write C#**: [[Using the engine from code|Using-the-engine-from-code]] loads a rulebook, keeps a character and reads its sheet.
 
 A word you do not know is in the [[Glossary]].
+A page you want to fix is in the [`wiki` folder](https://github.com/g4solio/MyRpg/tree/main/wiki) of the repository: change it there, by pull request. The wiki is published from it, and cannot be edited here.

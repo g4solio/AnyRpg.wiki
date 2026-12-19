@@ -164,7 +164,7 @@ sheet:
 
 Put them on: add `- Gauntlets of the Forge` at the end of `layers`. The fighter's Strength goes from 19 to 21,
 its maximum to 22, and no check fails. Delete the last line of `gauntlets.yml`, and the maximum is 20 again:
-the sheet ends with `Strength is at most 20 (Base)` under `Checks that fail`. Take the gauntlets off again.
+the sheet ends with `Strength is at most its maximum (Base)` under `Checks that fail`. Take the gauntlets off again.
 
 **Attunement.** A shipped item that needs it, like the Cloak of Protection, has two lines for it.
 `Attunement: Required`, under `about`, is for the sheet to show. `brings: Attunement` counts the item: a fourth one fails a check.
@@ -208,20 +208,16 @@ Initiative 2
 
 ## What to watch
 
-**A typo in the name on the left of a line starts a new value, and nothing says so.**
-A layer may start a value of its own, so `Initative: { add: 1 }` is no mistake to `myrpg`.
-`Initiative` stays 1, and `Values` has one name more, near its end:
+**A typo in the name on the left of a line is caught only when the line changes a value.**
+`{ add: 1 }` changes a value some layer starts, so `Initative: { add: 1 }` is refused when the rules are read:
 
 <!-- printed by: myrpg rules/dnd5e characters/dnd5e/fighter.yml, with Our Table, its Initiative line written Initative -->
 ```
-Values
-  ...
-  Initiative                         1
-  ...
-  Initative                          1
-  ...
+homebrew/our-table.yml, line 8: Our Table with Dwarf changes 'Initative', which no layer starts.
 ```
 
+A formula alone, like `Initative: 1`, starts a value, and so does an `at_least`: such a typo is no mistake to `myrpg`,
+and `Values` has one name more, near its end.
 When a number does not move, look near the end of `Values`, or ask for the value by name: its steps show who adds to it.
 A typo in a formula, on the right, is caught when the rules are read.
 
